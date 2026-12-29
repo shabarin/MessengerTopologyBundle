@@ -19,6 +19,7 @@ final readonly class Labels
             'which transport carries them (`messenger.yaml`). Solid arrow — async via a transport, dashed — sync,',
             'i.e. the handler runs in the publisher\'s transaction. Hexagon — event, stadium — command.',
             'Dashed border — a message without a handler; grey — without a publisher (dead class).',
+            'A line ending in a cross — to the listener that reports a message whose retries ran out; it is not a transport.',
         ],
         public string $overviewHeading = '## Overview: links between modules',
         public string $overviewNote = 'Only messages crossing a module boundary. Intra-module ones are in the sections below.',

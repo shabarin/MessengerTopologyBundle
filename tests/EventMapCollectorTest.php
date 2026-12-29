@@ -73,7 +73,13 @@ class EventMapCollectorTest extends TestCase
         self::assertStringContainsString('subgraph m_Alpha["Alpha"]', $markdown);
         self::assertStringContainsString('{{"ThingHappenedEvent"}}', $markdown);
         self::assertStringContainsString('(["DoThing"])', $markdown);
-        self::assertStringContainsString('"retries exhausted" .-> Shabarin_MessengerTopologyBundle_Tests_Fixtures_EventMap_EventListener_Beta_ThingFailedListener', $markdown);
+        self::assertStringContainsString(
+            '-- "retries exhausted" --x Shabarin_MessengerTopologyBundle_Tests_Fixtures_EventMap_EventListener_Beta_ThingFailedListener',
+            $markdown,
+            'the link to a failure listener ends in a cross: it is not a transport, so it is neither the solid nor the dashed arrow',
+        );
+        self::assertStringNotContainsString('-. "retries exhausted"', $markdown, 'a dashed line means sync, and a failure listener is not a sync handler');
+        self::assertStringContainsString('A line ending in a cross', $markdown, 'the legend explains the link to a failure listener');
         self::assertStringContainsString('- `OrphanEvent` (Alpha)', $markdown);
         self::assertStringContainsString('class Shabarin_MessengerTopologyBundle_Tests_Fixtures_EventMap_Message_Alpha_OrphanEvent unhandled', $markdown);
         self::assertSame($markdown, (new MermaidEventMapRenderer())->render($this->collect()), 'the output is deterministic');

@@ -179,7 +179,8 @@ final class MermaidEventMapRenderer
             }
             foreach ($message->failureListeners as $listener) {
                 $nodesByModule[$listener->module][$this->id($listener->class)] = sprintf('["%s"]', $listener->shortName());
-                $edges[sprintf('    %s -. "%s" .-> %s', $messageId, $this->labels->retriesExhausted, $this->id($listener->class))] ??= $edgeStatus($listener);
+                // Not a transport, so neither the solid (async) nor the dashed (sync) arrow: a line ending in a cross.
+                $edges[sprintf('    %s -- "%s" --x %s', $messageId, $this->labels->retriesExhausted, $this->id($listener->class))] ??= $edgeStatus($listener);
             }
             if (null !== $highlight) {
                 foreach ([...$message->publishers, ...$message->handlers, ...$message->failureListeners] as $participant) {
